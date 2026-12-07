@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Fredoka } from "next/font/google";
 import { Suspense } from "react";
 import { Nav, NavLinks } from "@/components/Nav";
+import { headers } from "next/headers";
+import type { ReactNode } from "react";
+import { accessGate } from "@/lib/access";
 import { readConfig } from "@/lib/config";
 import "./globals.css";
 
@@ -13,8 +16,25 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/** real members' data only behind a verified Cloudflare Access sign-in; otherwise a lock, never the page */
+async function AccessGate({ children }: { children: ReactNode }) {
+  const gate = await accessGate(readConfig(), (await headers()).get("cf-access-jwt-assertion"), {
+    ACCESS_TEAM_DOMAIN: process.env.ACCESS_TEAM_DOMAIN,
+    ACCESS_AUD: process.env.ACCESS_AUD,
+  });
+  if (gate.ok) return children;
+  return (
+    <section className="board" aria-labelledby="lock-heading">
+      <p className="kicker">Private</p>
+      <h1 id="lock-heading" className="mb-3 font-display text-3xl font-bold">
+        Team only
+      </h1>
+      <p className="m-0 max-w-[60ch]">{gate.reason}</p>
+    </section>
+  );
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const { real } = readConfig();
   return (
     <html lang="en-GB" className={fredoka.variable}>
       <body>
@@ -33,13 +53,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Nav />
             </Suspense>
           </header>
-          {!real ? (
-            <p role="note" className="board mb-8 flex flex-wrap items-center gap-3 !bg-gold-soft !py-3">
-              <span className="tag bg-gold">Sample data</span>
-              <span>The members, teams, notes, playtests and numbers here are samples, made up. The problems behind suggested projects are real Brighton and Hove figures, with sources. Set CREW_REAL=1 on a private deploy to see live numbers.</span>
-            </p>
-          ) : null}
-          <main id="main">{children}</main>
+          <main id="main">
+            <Suspense fallback={null}>
+              <AccessGate>{children}</AccessGate>
+            </Suspense>
+          </main>
         </div>
       </body>
     </html>

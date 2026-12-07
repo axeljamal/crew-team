@@ -16,8 +16,11 @@
   ],
   "vars": {
     // where The Crew's API lives; the team routes are under /api/crew/team
-    "CREW_API_BASE": "https://axelle.marea-dvipa.uk"
-    // CREW_REAL is left unset on purpose: a public deploy shows demo data only.
+    "CREW_API_BASE": "https://axelle.marea-dvipa.uk",
+    // real members' data, shown only to someone Cloudflare Access let in (src/lib/access.ts). Until
+    // ACCESS_TEAM_DOMAIN and ACCESS_AUD are set below, every page shows "Team only" and fetches nothing.
+    "CREW_REAL": "1"
+    // after setting up Access: "ACCESS_TEAM_DOMAIN": "<team>.cloudflareaccess.com", "ACCESS_AUD": "<application audience tag>"
     // CREW_ADMIN_TOKEN is a secret, never a var: `npx wrangler secret put CREW_ADMIN_TOKEN` (not done yet).
   },
   "observability": { "enabled": true }

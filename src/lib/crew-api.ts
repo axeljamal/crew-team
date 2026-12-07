@@ -1,6 +1,8 @@
 // The only place that talks to The Crew's team API. Server-only: the admin token is read from the environment
 // here and sent from the server, so it never reaches the browser bundle or the page HTML.
 import "server-only";
+import { headers as requestHeaders } from "next/headers";
+import { accessGate } from "./access";
 import { isWaveId, readConfig, teamUrl } from "./config";
 import type { HealthResponse, ProjectResponse, ProjectsResponse, ReportsResponse, WaveBriefResponse, WavesResponse } from "./types";
 
@@ -13,6 +15,12 @@ export class CrewApiError extends Error {
 
 async function getTeam<T>(path: string): Promise<T> {
   const config = readConfig();
+  // real members' data only for a verified Cloudflare Access sign-in; sample data needs none
+  const gate = await accessGate(config, (await requestHeaders()).get("cf-access-jwt-assertion"), {
+    ACCESS_TEAM_DOMAIN: process.env.ACCESS_TEAM_DOMAIN,
+    ACCESS_AUD: process.env.ACCESS_AUD,
+  });
+  if (!gate.ok) throw new CrewApiError(401, gate.reason);
   const headers: HeadersInit = { Accept: "application/json" };
   if (config.token) headers.Authorization = `Bearer ${config.token}`;
 
