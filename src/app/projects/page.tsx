@@ -16,7 +16,7 @@ export default async function ProjectsPage() {
       <PageHead
         kicker="Projects"
         title="Brighton and Hove projects"
-        lead="Each project moves through six stages with the people it is for. Look for the tags: a project gone quiet, one with no lead, or one that has not told the crew what it learned."
+        lead="Each project moves through six stages with the people it is for. Look for the tags: a project gone quiet, one with no lead, or one that has not told the crew what it learned. Members also see six suggested projects, one per stage, each built on a published Brighton and Hove figure."
       />
 
       {dueForDeletion.length ? (
