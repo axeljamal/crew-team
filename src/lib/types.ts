@@ -86,6 +86,8 @@ export type ProjectRow = {
   stalled: boolean; // active, and nothing added for 14+ days
   playbackDue: boolean; // active, and no playback to the crew for 14+ days
   leadMissing: boolean;
+  suggestion: { id: string; title: string; source: { label: string; url: string } } | null; // started from a suggested project
+  stillToAdd: string[]; // for a suggested project: what it still needs before meeting people
 };
 
 export type DueRecord = { projectId: string; title: string; code: string; retainUntil: string };

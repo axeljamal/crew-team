@@ -35,8 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </header>
           {!real ? (
             <p role="note" className="board mb-8 flex flex-wrap items-center gap-3 !bg-gold-soft !py-3">
-              <span className="tag bg-gold">Demo data</span>
-              <span>Sample data. The project problems and their figures are real Brighton and Hove numbers; the members, teams and notes are made up. Set CREW_REAL=1 on a private deploy to see live numbers.</span>
+              <span className="tag bg-gold">Sample data</span>
+              <span>The members, teams, notes, playtests and numbers here are samples, made up. The problems behind suggested projects are real Brighton and Hove figures, with sources. Set CREW_REAL=1 on a private deploy to see live numbers.</span>
             </p>
           ) : null}
           <main id="main">{children}</main>

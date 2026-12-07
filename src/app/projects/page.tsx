@@ -67,6 +67,14 @@ export default async function ProjectsPage() {
                     <span className="block text-sm text-pearl-soft">
                       {p.area} · {p.kind === "game" ? "Game" : "Community"} · {p.participation}
                     </span>
+                    {p.suggestion ? (
+                      <span className="block text-sm">
+                        Suggested project ·{" "}
+                        <a href={p.suggestion.source.url} className="link" target="_blank" rel="noopener">
+                          {p.suggestion.source.label}
+                        </a>
+                      </span>
+                    ) : null}
                   </th>
                   <td className="py-3 pr-4">
                     {stageLabel(p.stage)}
@@ -83,6 +91,16 @@ export default async function ProjectsPage() {
                       {p.playbackDue ? <Tag>No playback 14+ days</Tag> : null}
                       {p.leadMissing ? <Tag gold>Lead needed</Tag> : null}
                     </span>
+                    {p.stillToAdd.length ? (
+                      <div className="mt-2 text-sm">
+                        <b>Still to add:</b>
+                        <ul className="m-0 mt-1 list-disc pl-5">
+                          {p.stillToAdd.map((n) => (
+                            <li key={n}>{n}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
                   </td>
                 </tr>
               ))}
