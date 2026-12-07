@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readConfig, teamUrl, isWaveId } from "./config";
-import { bars, decimal, funnel, hangoutBars, healthTiles, moodRows, percent, reportCards, scoreSpread, shortDate, summarise, themeCounts } from "./shape";
+import { bars, decimal, funnel, projectTiles, stageLabel, hangoutBars, healthTiles, moodRows, percent, reportCards, scoreSpread, shortDate, summarise, themeCounts } from "./shape";
 import type { FeedbackItem, Health } from "./types";
 
 const health: Health = {
@@ -118,5 +118,19 @@ describe("config", () => {
     expect(isWaveId("demo-wave-01")).toBe(true);
     expect(isWaveId("../reports")).toBe(false);
     expect(isWaveId("")).toBe(false);
+  });
+});
+
+describe("projects", () => {
+  it("names stages, and passes an unknown key through", () => {
+    expect(stageLabel("define")).toBe("Define");
+    expect(stageLabel("empathise")).toBe("Empathise");
+    expect(stageLabel("x")).toBe("x");
+  });
+
+  it("turns project counts into three tiles", () => {
+    const tiles = projectTiles({ active: 3, stalled: 1, doneThisMonth: 0 });
+    expect(tiles.map((t) => t.label)).toEqual(["Active", "Stalled", "Done this month"]);
+    expect(tiles.map((t) => t.value)).toEqual([3, 1, 0]);
   });
 });

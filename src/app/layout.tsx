@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <p className="m-0 font-display text-2xl font-bold leading-tight">
                 The Crew <span aria-hidden="true">·</span> <span className="text-blue">Team view</span>
               </p>
-              <p className="m-0 text-sm text-pearl-soft">For the people running playtests for Pinisi Yard.</p>
+              <p className="m-0 text-sm text-pearl-soft">{"For the people running The Crew's playtests and projects."}</p>
             </div>
             <Suspense fallback={<NavLinks path={null} />}>
               <Nav />

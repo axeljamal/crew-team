@@ -2,7 +2,7 @@
 // here and sent from the server, so it never reaches the browser bundle or the page HTML.
 import "server-only";
 import { isWaveId, readConfig, teamUrl } from "./config";
-import type { HealthResponse, ReportsResponse, WaveBriefResponse, WavesResponse } from "./types";
+import type { HealthResponse, ProjectResponse, ProjectsResponse, ReportsResponse, WaveBriefResponse, WavesResponse } from "./types";
 
 export class CrewApiError extends Error {
   constructor(public status: number, message: string) {
@@ -30,6 +30,15 @@ async function getTeam<T>(path: string): Promise<T> {
 export const getHealth = () => getTeam<HealthResponse>("/health");
 export const getWaves = () => getTeam<WavesResponse>("/waves");
 export const getReports = () => getTeam<ReportsResponse>("/reports");
+export const getProjects = () => getTeam<ProjectsResponse>("/projects");
+
+/** one project, or null when the id is not one of the listed (demo-filtered) projects, as for wave briefs */
+export async function getProject(id: string) {
+  if (!isWaveId(id)) return null;
+  const { projects } = await getProjects();
+  if (!projects.some((p) => p.id === id)) return null;
+  return getTeam<ProjectResponse>(`/projects/${encodeURIComponent(id)}`);
+}
 
 /**
  * One wave's brief, or null when the id is not one of the listed waves.

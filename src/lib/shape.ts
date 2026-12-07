@@ -151,3 +151,26 @@ export function shortDate(iso: string): string {
 function titleCase(s: string) {
   return s.replace(/[-_]+/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 }
+
+// the same stages as src/crew/logic/projects.ts in the portfolio repo
+export const STAGE_LABELS: Record<string, string> = {
+  empathise: "Empathise",
+  define: "Define",
+  ideate: "Ideate",
+  prototype: "Prototype",
+  test: "Test",
+  implement: "Implement",
+};
+export const STAGE_ORDER = Object.keys(STAGE_LABELS);
+
+/** "define" -> "Define"; an unknown key is shown as it is */
+export const stageLabel = (key: string): string => STAGE_LABELS[key] ?? key;
+
+/** the projects block of the health snapshot as three tiles */
+export function projectTiles(p: { active: number; stalled: number; doneThisMonth: number }): { label: string; value: number }[] {
+  return [
+    { label: "Active", value: p.active },
+    { label: "Stalled", value: p.stalled },
+    { label: "Done this month", value: p.doneThisMonth },
+  ];
+}

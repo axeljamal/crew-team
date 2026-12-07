@@ -8,6 +8,8 @@ A read-only dashboard for the team behind **The Crew**, the players' community f
 | **Waves** `/waves` | Every playtest wave with its build, ask, status and response count | `GET /api/crew/team/waves` |
 | **Wave brief** `/waves/[id]` | Responses, average score, moods, score spread, the top three things to fix and to keep (with players' quotes), every response by theme | `GET /api/crew/team/waves` (to check the id), then `GET /api/crew/team/waves/:id` |
 | **Reports** `/reports` | The open moderation queue, most-reported first, with reasons and notes. Read-only: decisions stay in The Crew's own team pages | `GET /api/crew/team/reports` |
+| **Projects** `/projects` | Every Brighton and Hove project with its stage, team size and who was active in 14 days, tagged *Stalled 14+ days*, *No playback 14+ days* or *Lead needed*, plus participant records due for deletion | `GET /api/crew/team/projects` |
+| **Project** `/projects/[id]` | One project's stage history with reasons, how much was added at each stage, and its playbacks. Only ids in the (demo-filtered) list are fetched | `GET /api/crew/team/projects/:id` |
 
 Every call adds `?demo=1` unless `CREW_REAL=1` is set, and a "Demo data" banner shows whenever it does.
 
