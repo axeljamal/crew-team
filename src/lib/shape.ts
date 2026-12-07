@@ -127,11 +127,16 @@ export type ReportCard = {
   lastReported: string;
 };
 
+const REPORT_KINDS: Record<string, string> = {
+  post: "Deck post", feedback: "Playtest feedback", item: "Project note", playback: "Playback",
+  chat: "Team chat message", dm: "Direct message",
+};
+
 /** the grouped report rows, with GROUP_CONCAT strings split back into lists */
 export function reportCards(rows: Report[]): ReportCard[] {
   return rows.map((r) => ({
     id: r.id,
-    kind: r.target_type === "feedback" ? "Playtest feedback" : "Deck post",
+    kind: REPORT_KINDS[r.target_type] ?? "Deck post",
     reports: r.reports,
     reasons: (r.reason ?? "").split(",").map((s) => s.trim()).filter(Boolean).map(titleCase),
     notes: (r.note ?? "").split(" · ").map((s) => s.trim()).filter(Boolean),

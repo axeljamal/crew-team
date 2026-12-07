@@ -134,3 +134,12 @@ describe("projects", () => {
     expect(tiles.map((t) => t.value)).toEqual([3, 1, 0]);
   });
 });
+
+describe("report kinds", () => {
+  it("names each kind of reported thing", () => {
+    const row = (t: string) => ({ id: "r", created_at: "", target_type: t, target_id: "x", reports: 1, reason: null, note: null, target_text: "t", author: "a" });
+    expect(reportCards(["post", "feedback", "item", "playback", "chat", "dm"].map(row)).map((c) => c.kind)).toEqual([
+      "Deck post", "Playtest feedback", "Project note", "Playback", "Team chat message", "Direct message",
+    ]);
+  });
+});
